@@ -9,6 +9,8 @@ function h($s) { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
   <title>V_Store - Items</title>
   <!-- Bootstrap 5 CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="" crossorigin="anonymous">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body class="d-flex flex-column min-vh-100">
@@ -52,10 +54,14 @@ function h($s) { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
                 <td><?= h($it['expried_date'] ? date('d/m/Y', strtotime($it['expried_date'])) : '') ?></td>
                 <td><?= h($it['note']) ?></td>
                 <td class="text-nowrap">
-                  <a class="btn btn-sm btn-outline-primary me-1" href="index.php?action=edit&id=<?= h($it['id']) ?>">Edit</a>
+                  <a class="btn btn-sm btn-outline-primary rounded-circle p-2 me-1" href="index.php?action=edit&id=<?= h($it['id']) ?>" title="Edit" aria-label="Edit">
+                    <i class="bi bi-pencil" aria-hidden="true"></i>
+                  </a>
                   <form action="index.php?action=delete" method="POST" style="display:inline;" onsubmit="return confirm('Delete this item?');">
                     <input type="hidden" name="id" value="<?= h($it['id']) ?>">
-                    <button class="btn btn-sm btn-danger" type="submit">Delete</button>
+                    <button class="btn btn-sm btn-outline-danger rounded-circle p-2" type="submit" title="Delete" aria-label="Delete">
+                      <i class="bi bi-trash" aria-hidden="true"></i>
+                    </button>
                   </form>
                 </td>
               </tr>
